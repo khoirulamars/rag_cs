@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asisten CS Klaim Garansi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M12 4.5 6.5 6.6v4.6c0 3.5 2.3 6.4 5.5 7.8 3.2-1.4 5.5-4.3 5.5-7.8V6.6zM9.4 11.8l1.9 1.9 3.4-3.6' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <!-- Alamat relatif, supaya tampilan tetap benar lewat server maupun saat file dibuka langsung. -->
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-perisai" viewBox="0 0 24 24"><path d="M12 3 5 5.7v5.6c0 4.5 2.9 8 7 9.7 4.1-1.7 7-5.2 7-9.7V5.7z"/><path d="m8.8 12 2.3 2.3 4.2-4.5"/></symbol>
+    <symbol id="i-kirim" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-ya" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></symbol>
+    <symbol id="i-tidak" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-cek" viewBox="0 0 24 24"><path d="M9 9.2a3 3 0 1 1 4.4 2.7c-.9.5-1.4 1.1-1.4 2.1M12 17.6v.1"/></symbol>
+    <symbol id="i-salin" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></symbol>
+    <symbol id="i-buka" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  </svg>
+
+  <div class="bingkai">
+    <header class="kepala">
+      <span class="avatar"><svg><use href="#i-perisai"/></svg></span>
+      <div>
+        <h1>Asisten CS Klaim Garansi</h1>
+        <p id="koneksi">Menghubungkan...</p>
+      </div>
+      <button id="bersihkan" class="tombol" type="button" hidden>Bersihkan</button>
+    </header>
+
+    <main id="gulir">
+      <section id="sambutan">
+        <span class="avatar besar"><svg><use href="#i-perisai"/></svg></span>
+        <h2>Klaim apa yang mau dinilai?</h2>
+        <p>Pilih produk, isi tanggal beli jika ada, lalu tulis keluhan pelanggan. Kamu akan mendapat penilaian awal, aturan yang dipakai, dan balasan untuk pelanggan.</p>
+        <div class="contoh">
+          <button type="button" data-produk="laptop" data-keluhan="Laptop saya mati total. Sebelumnya pernah ketumpahan kopi.">
+            <strong>Laptop</strong>Mati total setelah ketumpahan kopi
+          </button>
+          <button type="button" data-produk="tv" data-keluhan="Layar TV saya bergaris, padahal tidak retak dan tidak pernah terbentur.">
+            <strong>TV</strong>Layar bergaris tanpa retak
+          </button>
+          <button type="button" data-produk="hp" data-keluhan="Baterai HP saya menggembung.">
+            <strong>HP</strong>Baterai menggembung
+          </button>
+        </div>
+      </section>
+
+      <div id="percakapan" role="log" aria-label="Percakapan"></div>
+    </main>
+
+    <form id="form">
+      <div class="data">
+        <fieldset class="pilihan">
+          <legend class="tersembunyi">Produk</legend>
+          <label><input type="radio" name="produk" value="hp" checked><span>HP</span></label>
+          <label><input type="radio" name="produk" value="laptop"><span>Laptop</span></label>
+          <label><input type="radio" name="produk" value="tv"><span>TV</span></label>
+        </fieldset>
+        <label class="tanggal">Tanggal beli <input id="tanggal" type="date"></label>
+      </div>
+      <div class="tulis">
+        <textarea id="keluhan" rows="1" minlength="3" maxlength="1000" required
+          aria-label="Keluhan pelanggan" placeholder="Tulis keluhan pelanggan..."></textarea>
+        <button id="kirim" type="submit" aria-label="Nilai klaim" title="Nilai klaim"><svg><use href="#i-kirim"/></svg></button>
+      </div>
+      <p class="catatan">Setiap pesan dinilai sebagai klaim terpisah. Keputusan akhir dibuat setelah pemeriksaan teknisi.</p>
+    </form>
+  </div>
+
+  <template id="t-klaim">
+    <article class="klaim">
+      <div class="pengirim">
+        <div class="gelembung">
+          <p class="ringkasan"></p>
+          <p class="isi"></p>
+        </div>
+        <p class="keterangan"><time></time><button class="ubah" type="button">Ubah klaim</button></p>
+      </div>
+      <div class="penjawab">
+        <span class="avatar kecil"><svg><use href="#i-perisai"/></svg></span>
+        <div class="jawaban">
+          <p class="proses">Mencari aturan yang sesuai <i></i><i></i><i></i></p>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="t-hasil">
+    <div class="hasil">
+      <header class="putusan">
+        <span class="lambang"><svg><use/></svg></span>
+        <div>
+          <h2 class="status"></h2>
+          <p class="alasan"></p>
+          <p class="koreksi" hidden>Status dari AI dikoreksi oleh aturan garansi.</p>
+        </div>
+      </header>
+      <section class="garansi" hidden>
+        <div class="baris">
+          <h3 class="nama-garansi"></h3>
+          <p class="sisa"></p>
+        </div>
+        <div class="garis-waktu" aria-hidden="true"><span class="jalur"></span><span class="titik"></span></div>
+        <dl class="tanggal-garansi"></dl>
+      </section>
+      <section>
+        <div class="baris">
+          <div>
+            <h3>Balasan untuk pelanggan</h3>
+            <p class="petunjuk">Periksa dulu, ubah jika perlu, lalu salin dan kirim.</p>
+          </div>
+          <button class="salin tombol" type="button"><svg><use href="#i-salin"/></svg><span>Salin</span></button>
+        </div>
+        <textarea class="draf" rows="1" aria-label="Balasan untuk pelanggan, bisa diedit"></textarea>
+      </section>
+      <section>
+        <h3>Aturan yang dipakai</h3>
+        <p class="petunjuk">Klik untuk membaca isi pasalnya.</p>
+        <ul class="sumber"></ul>
+      </section>
+    </div>
+  </template>
+
+  <script src="../static/chat.js"></script>
+</body>
+</html>
