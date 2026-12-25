@@ -5,9 +5,8 @@
     "sumber": [
       "FAQ-07"
     ],
-    "alasan": "Kak, karena laptop pernah mengalami ketumpahan kopi, klaim tidak ditanggung meskipun masih dalam masa garansi.",
-    "draf_balasan": "Kak, berdasarkan informasi, kemungkinan klaim tidak ditanggung karena sebelumnya terjadi ketumpahan kopi. Namun, kami sarankan untuk membawa ke servis berbayar untuk perbaikan. Jika ada pertanyaan lebih lanjut, silakan hubungi kami.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
+    "alasan": "Kak, karena laptop pernah terkena ketumpahan kopi, kerusakan tidak termasuk dalam garansi. Garansi hanya menanggung kerusakan tanpa riwayat cairan.",
+    "langkah": "Kak, sebaiknya bawa laptop ke servis berbayar untuk perbaikan. Pastikan tidak menggunakan laptop sampai diperiksa."
   },
   "L02": {
     "llm": "Kemungkinan ditanggung",
@@ -15,9 +14,8 @@
     "sumber": [
       "KG-3.2"
     ],
-    "alasan": "Keyboard laptop tidak berfungsi termasuk kerusakan yang ditanggung dalam masa garansi 12 bulan, dan tidak ada indikasi benturan atau cairan. Oleh karena itu klaim ini kemungkinan ditanggung.",
-    "draf_balasan": "Kak, berdasarkan informasi yang Kakak berikan, kemungkinan klaim ini ditanggung. Namun kami masih perlu memeriksa secara teknis untuk memastikan. Mohon datang ke service center kami atau hubungi kami untuk penjadwalan pemeriksaan. Terima kasih!",
-    "rag_biasa": "Kemungkinan ditanggung"
+    "alasan": "Keyboard tidak berfungsi termasuk kerusakan yang ditanggung dalam masa garansi unit utama. Tidak ada indikasi benturan atau cairan, sehingga klaim dapat dipertimbangkan.",
+    "langkah": "Kak, silakan coba restart laptop dan gunakan keyboard USB. Jika masih tidak berfungsi, bawa ke service untuk pemeriksaan lebih lanjut. Kami akan menunggu hasil pemeriksaan teknisi."
   },
   "L03": {
     "llm": "Kemungkinan tidak ditanggung",
@@ -27,20 +25,18 @@
       "KG-3.2",
       "FAQ-11"
     ],
-    "alasan": "Waktu garansi unit utama sudah habis (lebih dari 12 bulan) dan tidak ada pengecualian yang berlaku. Kerusakan mati total tidak termasuk dalam garansi setelah masa berakhir.",
-    "draf_balasan": "Kak, berdasarkan penilaian awal, kemungkinan klaim tidak ditanggung karena masa garansi unit utama sudah habis. Namun, Kak dapat membawa laptop ke servis berbayar kami untuk diperiksa lebih lanjut. Jika ada pertanyaan atau butuh bantuan, silakan hubungi kami. Kami siap membantu!",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
+    "alasan": "Kak, masa garansi unit utama sudah habis, sehingga kerusakan tidak dapat ditanggung. Tidak ada riwayat benturan atau cairan, namun masa garansi sudah melewati batas 12 bulan.",
+    "langkah": "Kak, sebaiknya bawa laptop ke layanan servis berbayar untuk perbaikan. Pastikan membawa nota pembelian dan bukti kerusakan agar prosesnya lebih cepat."
   },
   "L04": {
     "llm": "Kemungkinan tidak ditanggung",
     "akhir": "Kemungkinan tidak ditanggung",
     "sumber": [
-      "KG-2.1",
-      "KG-3.2"
+      "KG-3.2",
+      "KG-2.1"
     ],
-    "alasan": "Masa garansi unit utama sudah habis, sehingga kerusakan layar tidak termasuk dalam garansi.",
-    "draf_balasan": "Kak, berdasarkan penilaian awal, kemungkinan klaim tidak ditanggung karena masa garansi unit utama sudah habis. Namun, kami dapat menawarkan servis berbayar untuk memperbaiki layar. Silakan hubungi kami untuk detail biaya dan jadwal perbaikan.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
+    "alasan": "Kak, karena garansi unit utama sudah habis, maka kerusakan layar tidak dapat ditanggung.",
+    "langkah": "Kak, coba restart laptop dan sambungkan ke monitor lain. Jika garis tetap muncul, bawa ke servis. Karena garansi sudah habis, servis akan berbayar."
   },
   "L05": {
     "llm": "Kemungkinan ditanggung",
@@ -49,9 +45,8 @@
       "KG-3.2",
       "PP-08"
     ],
-    "alasan": "Layar laptop bergaris tanpa retak dan tidak ada riwayat jatuh, sehingga sesuai dengan ketentuan garansi. Garansi unit utama masih berlaku karena usia pembelian 350 hari masih di bawah 12 bulan.",
-    "draf_balasan": "Kak, berdasarkan informasi yang Kakak berikan, kemungkinan klaim ini masih ditanggung karena layar bergaris tanpa retak dan masih dalam masa garansi 12 bulan. Namun, kami perlu memeriksa lebih lanjut oleh teknisi kami. Mohon datang ke service center atau hubungi kami untuk penjadwalan pemeriksaan. Terima kasih.",
-    "rag_biasa": "Kemungkinan ditanggung"
+    "alasan": "Layar bergaris tanpa retak dan tidak ada riwayat jatuh, sehingga masih dalam masa garansi 12 bulan. Kerusakan ini termasuk yang ditanggung sesuai kebijakan garansi.",
+    "langkah": "Kak, sebaiknya bawa laptop ke teknisi untuk pemeriksaan lebih lanjut. Menunggu hasil pemeriksaan teknisi akan menentukan langkah selanjutnya. Jika masih dalam garansi, perbaikan akan ditanggung."
   },
   "L06": {
     "llm": "Kemungkinan tidak ditanggung",
@@ -59,275 +54,7 @@
     "sumber": [
       "KG-3.5"
     ],
-    "alasan": "Baterai laptop tidak dapat diisi sama sekali, dan masa garansi baterai hanya 6 bulan sejak pembelian. Karena usia pembelian sudah lebih dari 6 bulan, klaim tidak ditanggung menurut kebijakan garansi.",
-    "draf_balasan": "Kak, berdasarkan informasi yang kami terima, kemungkinan klaim baterai tidak ditanggung karena masa garansi baterai sudah habis. Namun, kami dapat membantu memeriksa dan memperbaiki baterai dengan biaya servis. Silakan datang ke layanan kami atau hubungi kami untuk jadwal perbaikan. Terima kasih.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "L07": {
-    "llm": "Kemungkinan ditanggung",
-    "akhir": "Kemungkinan ditanggung",
-    "sumber": [
-      "KG-3.5"
-    ],
-    "alasan": "Baterai tidak dapat diisi dalam 6 bulan sejak pembelian dan tidak ada riwayat jatuh atau terkena air, sehingga memenuhi syarat garansi.",
-    "draf_balasan": "Kak, kemungkinan klaim baterai laptop Anda ditanggung karena baterai tidak dapat diisi dalam 6 bulan sejak pembelian dan tidak ada riwayat jatuh atau terkena air. Kami akan menunggu pemeriksaan teknisi untuk memastikan kondisi baterai. Jika masih ada masalah, silakan hubungi kami kembali. Terima kasih!",
-    "rag_biasa": "Kemungkinan ditanggung"
-  },
-  "L08": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-2.4"
-    ],
-    "alasan": "Charger bawaan tidak termasuk dalam masa garansi karena sudah melewati 6 bulan. Garansi tidak menanggung kerusakan pada aksesori yang sudah habis masa garansi.",
-    "draf_balasan": "Kak, berdasarkan penilaian awal, kemungkinan tidak ditanggung karena masa garansi aksesori sudah habis. Namun, kami dapat membantu memperbaiki charger dengan biaya servis. Silakan datang ke layanan kami atau hubungi kami untuk jadwal perbaikan.",
-    "rag_biasa": "Perlu dicek"
-  },
-  "L09": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "FAQ-11",
-      "KG-3.2"
-    ],
-    "alasan": "Kondisi laptop mati setelah penggantian RAM menunjukkan adanya pembongkaran, yang menjadi pengecualian garansi. Garansi tidak menanggung kerusakan akibat pembongkaran atau perbaikan di luar fasilitas resmi.",
-    "draf_balasan": "Kak, berdasarkan informasi, kemungkinan klaim tidak ditanggung karena laptop mati setelah penggantian RAM, yang termasuk pembongkaran. Untuk memastikan, kami sarankan membawa laptop ke servis berbayar kami. Jika ada pertanyaan lebih lanjut, silakan hubungi kami.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "L10": {
-    "llm": "Perlu dicek",
-    "akhir": "Perlu dicek",
-    "sumber": [
-      "KG-3.2",
-      "KG-2.5"
-    ],
-    "alasan": "Tanggal pembelian tidak diketahui, sehingga tidak dapat menentukan masa garansi. Mohon informasikan tanggal pembelian agar kami dapat memeriksa lebih lanjut.",
-    "draf_balasan": "Kak, kami belum dapat memastikan apakah klaim Anda masih dalam masa garansi karena tanggal pembelian tidak diketahui. Mohon informasikan tanggal pembelian agar kami dapat memeriksa lebih lanjut. Terima kasih.",
-    "rag_biasa": "Perlu dicek"
-  },
-  "L11": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "PP-10"
-    ],
-    "alasan": "Kerusakan akibat cairan tidak termasuk dalam garansi, sehingga kemungkinan tidak ditanggung. Keyboard yang mati setelah tumpahan air dianggap kerusakan akibat cairan.",
-    "draf_balasan": "Kak, berdasarkan informasi yang kami terima, kemungkinan klaim tidak ditanggung karena kerusakan akibat cairan. Kami sarankan untuk membawa laptop ke servis berbayar untuk perbaikan. Sebelum membawa, pastikan laptop dimatikan dan tidak menyalakan kembali. Kami tunggu konfirmasi lebih lanjut dari teknisi.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "L12": {
-    "llm": "Perlu dicek",
-    "akhir": "Perlu dicek",
-    "sumber": [],
-    "alasan": "Kerusakan disebabkan oleh instalasi Windows bajakan, yang tidak tercakup dalam kebijakan garansi. Tidak ada aturan yang mengatur masalah perangkat lunak ini.",
-    "draf_balasan": "Kak, terima kasih atas informasinya. Saat ini kami masih perlu memeriksa lebih lanjut apakah kerusakan ini termasuk dalam garansi. Mohon maaf, kami tidak dapat memastikan kepastian saat ini. Silakan kirimkan detail lebih lanjut atau bawa ke teknisi kami untuk pemeriksaan.",
-    "rag_biasa": "Perlu dicek"
-  },
-  "H01": {
-    "llm": "Kemungkinan ditanggung",
-    "akhir": "Kemungkinan ditanggung",
-    "sumber": [
-      "KG-3.5"
-    ],
-    "alasan": "Baterai HP menggembung termasuk kerusakan yang ditanggung dalam garansi baterai HP selama 6 bulan sejak pembelian. Karena usia pembelian masih di bawah 6 bulan, klaim ini masih dalam masa garansi.",
-    "draf_balasan": "Kak, kemungkinan klaim baterai HP Anda masih dalam masa garansi. Namun, karena baterai menggembung dapat berbahaya, kami sarankan untuk tidak mengisi daya atau menyalakan HP sampai pemeriksaan teknisi. Kami akan menindaklanjuti pemeriksaan lebih lanjut dan memberi kabar selanjutnya. Terima kasih atas pengertiannya. Demi keamanan, mohon berhenti memakai dan mengisi daya perangkatnya dulu ya, Kak.",
-    "rag_biasa": "Kemungkinan ditanggung"
-  },
-  "H02": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-3.5"
-    ],
-    "alasan": "Baterai HP menggembung, namun masa garansi baterai sudah habis 6 bulan, sehingga tidak ditanggung.",
-    "draf_balasan": "Kak, kemungkinan klaim tidak ditanggung karena masa garansi baterai sudah habis. Kami sarankan untuk melakukan servis berbayar guna memperbaiki baterai yang menggembung. Jika ada pertanyaan lebih lanjut, silakan hubungi kami. Demi keamanan, mohon berhenti memakai dan mengisi daya perangkatnya dulu ya, Kak.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "H03": {
-    "llm": "Perlu dicek",
-    "akhir": "Perlu dicek",
-    "sumber": [],
-    "alasan": "Tanggal pembelian tidak diketahui, sehingga tidak dapat menentukan masa garansi.",
-    "draf_balasan": "Kak, terima kasih sudah menghubungi kami. Saat ini kami belum dapat menentukan masa garansi karena tanggal pembelian tidak diketahui. Mohon informasikan tanggal pembelian HP Anda agar kami dapat menilai klaim lebih lanjut. Jika ada pertanyaan lain, silakan beri tahu kami.",
-    "rag_biasa": "Perlu dicek"
-  },
-  "H04": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-4.1",
-      "FAQ-06"
-    ],
-    "alasan": "Layar retak akibat jatuh tidak termasuk dalam garansi, meskipun masa garansi masih berlaku.",
-    "draf_balasan": "Kak, berdasarkan informasi yang kami terima, kemungkinan klaim tidak ditanggung karena layar retak akibat jatuh. Kepastiannya masih menunggu pemeriksaan teknisi. Untuk memperbaiki, kami sarankan menggunakan layanan servis berbayar. Jika ada pertanyaan lebih lanjut, silakan hubungi kami.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "H05": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-4.2"
-    ],
-    "alasan": "Kerusakan akibat cairan tidak termasuk dalam garansi, meskipun HP tahan air. Pengecualian ini berlaku meski masa garansi masih berlaku.",
-    "draf_balasan": "Kak, kemungkinan klaim tidak ditanggung karena kerusakan akibat cairan. Kami sarankan untuk membawa HP ke servis berbayar untuk perbaikan. Mohon berhenti menggunakan HP sampai diperiksa lebih lanjut.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "H06": {
-    "llm": "Kemungkinan ditanggung",
-    "akhir": "Kemungkinan ditanggung",
-    "sumber": [
-      "KG-2.2",
-      "KG-3.3",
-      "FAQ-12"
-    ],
-    "alasan": "Layar sentuh tidak merespons masih dalam masa garansi 12 bulan dan tidak ada kerusakan fisik atau cairan. Tidak ada pengecualian yang cocok.",
-    "draf_balasan": "Kak, berdasarkan informasi, kemungkinan klaim Anda ditanggung karena layar sentuh tidak merespons masih dalam masa garansi 12 bulan dan tidak ada kerusakan fisik atau cairan. Sebaiknya restart HP dan lepaskan pelindung layar terlebih dahulu. Kami akan menunggu pemeriksaan teknisi untuk konfirmasi akhir. Jika masih tidak merespons, kami akan mengarahkan ke servis.",
-    "rag_biasa": "Kemungkinan ditanggung"
-  },
-  "H07": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-3.3"
-    ],
-    "alasan": "Speaker HP tidak bersuara termasuk kerusakan yang biasanya ditanggung, namun masa garansi unit utama sudah habis 12 bulan. Karena klaim diajukan setelah periode garansi, klaim tidak dapat ditanggung.",
-    "draf_balasan": "Kak, kemungkinan klaim ini tidak ditanggung karena masa garansi unit utama sudah habis. Namun, kami dapat menawarkan servis berbayar untuk memperbaiki speaker. Silakan hubungi layanan pelanggan kami untuk informasi lebih lanjut.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "H08": {
-    "llm": "Kemungkinan ditanggung",
-    "akhir": "Kemungkinan ditanggung",
-    "sumber": [
-      "KG-3.3",
-      "KG-2.2"
-    ],
-    "alasan": "Speaker HP tidak bersuara termasuk kerusakan yang ditanggung garansi selama masih dalam masa garansi 12 bulan. Tidak ada riwayat jatuh atau cairan yang dapat mengakibatkan pengecualian.",
-    "draf_balasan": "Kak, kemungkinan klaim speaker HP tidak bersuara dapat ditanggung karena masih dalam masa garansi 12 bulan. Namun kepastiannya menunggu pemeriksaan teknisi. Mohon bawa HP ke service center terdekat untuk pengecekan lebih lanjut.",
-    "rag_biasa": "Kemungkinan ditanggung"
-  },
-  "H09": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-4.5"
-    ],
-    "alasan": "Kerusakan akibat root tidak ditanggung oleh garansi. Root menyebabkan sistem tidak stabil sehingga tidak memenuhi syarat garansi.",
-    "draf_balasan": "Kak, kemungkinan klaim ini tidak ditanggung karena root menyebabkan kerusakan pada sistem. Kami sarankan untuk membawa ke servis berbayar agar dapat diperbaiki. Jika ada pertanyaan lebih lanjut, silakan hubungi kami.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "H10": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-4.6"
-    ],
-    "alasan": "Kerusakan berupa goresan pada bodi tidak termasuk dalam garansi karena tidak mengganggu fungsi. Pengecualian ini berlaku sesuai KG-4.6.",
-    "draf_balasan": "Kak, berdasarkan penilaian awal, kemungkinan klaim tidak ditanggung karena goresan pada bodi tidak termasuk garansi. Namun, kami dapat menawarkan servis berbayar untuk perbaikan. Silakan hubungi kami untuk detail lebih lanjut.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "H11": {
-    "llm": "Kemungkinan ditanggung",
-    "akhir": "Kemungkinan ditanggung",
-    "sumber": [
-      "KG-2.4"
-    ],
-    "alasan": "Kabel charger bawaan HP tidak rusak fisik dan masih dalam masa garansi 6 bulan, sehingga klaim kemungkinan ditanggung.",
-    "draf_balasan": "Kak, berdasarkan informasi, kemungkinan klaim Anda ditanggung karena kabel charger bawaan masih dalam masa garansi 6 bulan. Namun, kami perlu memeriksa teknisi untuk memastikan. Mohon bersabar, kami akan segera menghubungi Anda.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "H12": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-2.4"
-    ],
-    "alasan": "Garansi aksesori bawaan hanya berlaku 6 bulan sejak pembelian, dan saat ini sudah lebih dari 6 bulan. Karena garansi sudah habis, klaim tidak dapat ditanggung.",
-    "draf_balasan": "Kak, kemungkinan klaim kabel charger tidak ditanggung karena garansi aksesori sudah habis. Kami sarankan untuk menggunakan layanan servis berbayar agar kabel dapat diperbaiki atau diganti. Jika ada pertanyaan lebih lanjut, silakan hubungi kami.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "T01": {
-    "llm": "Kemungkinan ditanggung",
-    "akhir": "Kemungkinan ditanggung",
-    "sumber": [
-      "FAQ-10",
-      "KG-2.3",
-      "KG-3.4"
-    ],
-    "alasan": "Layar TV bergaris tanpa retak dan tidak pernah terbentur, serta masih dalam masa garansi 24 bulan, sehingga klaim kemungkinan ditanggung. Klaim akan diverifikasi lebih lanjut oleh teknisi.",
-    "draf_balasan": "Kak, berdasarkan informasi yang Kakak berikan, kemungkinan klaim layar TV bergaris masih dalam masa garansi dan tidak ada kerusakan yang dikecualikan. Kami akan memeriksa lebih lanjut oleh teknisi untuk memastikan. Mohon tunggu konfirmasi selanjutnya. Jika masih ada pertanyaan, silakan hubungi kami.",
-    "rag_biasa": "Kemungkinan ditanggung"
-  },
-  "T02": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-2.3"
-    ],
-    "alasan": "Masa garansi unit utama TV sudah habis, sehingga klaim tidak ditanggung.",
-    "draf_balasan": "Kak, kemungkinan klaim tidak ditanggung karena masa garansi unit utama TV sudah habis. Kami sarankan untuk melakukan servis berbayar. Jika Kakak ingin melanjutkan, silakan hubungi kami kembali.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "T03": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-2.4",
-      "PP-14"
-    ],
-    "alasan": "Garansi aksesori bawaan hanya berlaku 6 bulan, dan sudah habis. Remote tidak termasuk unit utama.",
-    "draf_balasan": "Kak, kemungkinan klaim remote tidak ditanggung karena garansi aksesori sudah habis. Kak bisa menggunakan layanan servis berbayar kami. Jika ada pertanyaan lebih lanjut, silakan hubungi kami.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "T04": {
-    "llm": "Kemungkinan ditanggung",
-    "akhir": "Kemungkinan ditanggung",
-    "sumber": [
-      "PP-14"
-    ],
-    "alasan": "Remote TV tidak berfungsi, namun masih dalam masa garansi aksesori 6 bulan. Tidak ada pengecualian yang berlaku.",
-    "draf_balasan": "Kak, kemungkinan klaim remote TV Anda masih ditanggung karena masih dalam masa garansi aksesori 6 bulan. Namun, kami perlu memeriksa lebih lanjut. Mohon bawa ke teknisi kami untuk pemeriksaan.",
-    "rag_biasa": "Kemungkinan ditanggung"
-  },
-  "T05": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "FAQ-09"
-    ],
-    "alasan": "TV mati setelah petir, kerusakan akibat petir tidak ditanggung garansi. Garansi tidak mencakup kerusakan akibat tegangan listrik tidak stabil.",
-    "draf_balasan": "Kak, kemungkinan klaim tidak ditanggung karena kerusakan akibat petir. Kak bisa membawa TV ke servis berbayar untuk perbaikan. Mohon berhati-hati dan jangan menyalakan TV sebelum pemeriksaan teknisi.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "T06": {
-    "llm": "Kemungkinan ditanggung",
-    "akhir": "Kemungkinan ditanggung",
-    "sumber": [
-      "KG-2.3",
-      "PP-15"
-    ],
-    "alasan": "Port HDMI TV tidak berfungsi masih berada di bawah masa garansi unit utama. Tidak ada pengecualian yang relevan seperti petir atau kerusakan akibat benturan.",
-    "draf_balasan": "Kak, kemungkinan klaim ini ditanggung karena port HDMI masih dalam masa garansi unit utama. Kami akan menunggu pemeriksaan teknisi untuk memastikan penyebabnya. Jika ditemukan kerusakan, kami akan menginformasikan langkah selanjutnya. Terima kasih atas kesabarannya.",
-    "rag_biasa": "Perlu dicek"
-  },
-  "T07": {
-    "llm": "Kemungkinan tidak ditanggung",
-    "akhir": "Kemungkinan tidak ditanggung",
-    "sumber": [
-      "KG-4.1"
-    ],
-    "alasan": "Layar TV pecah akibat benturan, yang termasuk pengecualian garansi, sehingga tidak ditanggung.",
-    "draf_balasan": "Kak, berdasarkan informasi yang kami terima, kemungkinan klaim tidak ditanggung karena layar TV pecah akibat benturan, yang termasuk pengecualian garansi. Namun, kami dapat menawarkan servis berbayar untuk memperbaiki layar. Silakan hubungi kami untuk detail biaya dan jadwal perbaikan.",
-    "rag_biasa": "Kemungkinan tidak ditanggung"
-  },
-  "T08": {
-    "llm": "Perlu dicek",
-    "akhir": "Perlu dicek",
-    "sumber": [
-      "PP-13",
-      "KG-3.4"
-    ],
-    "alasan": "Kami memerlukan tanggal pembelian untuk memastikan masa garansi. Sebelum membawa ke servis, silakan periksa volume, mode senyap, dan pastikan speaker tambahan tidak terpasang.",
-    "draf_balasan": "Kak, berdasarkan informasi yang kami terima, kemungkinan klaim ini masih dapat ditangani. Namun kami memerlukan tanggal pembelian untuk memastikan masa garansi. Sebelum membawa ke servis, silakan periksa volume, mode senyap, dan pastikan speaker tambahan tidak terpasang. Kami tunggu konfirmasi lebih lanjut.",
-    "rag_biasa": "Perlu dicek"
+    "alasan": "Baterai tidak dapat diisi sama sekali, namun masa garansi baterai sudah habis 6 bulan sejak pembelian. Karena tidak ada pengecualian yang cocok, klaim tidak ditanggung.",
+    "langkah": "Kak, sebaiknya bawa laptop ke servis resmi untuk penggantian baterai. Karena garansi tidak berlaku, biaya penggantian akan dikenakan biaya. Pastikan untuk membawa nota pembelian sebagai referensi."
   }
 }

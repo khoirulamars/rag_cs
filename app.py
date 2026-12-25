@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from groq import RateLimitError
 
 from src.assessor import ClaimAssessor
 from src.config import ROOT
@@ -22,7 +23,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Asisten CS Klaim Garansi", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Asisten Garansi Toko Elektra", version="1.0.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
@@ -35,6 +36,9 @@ def home():
 def query(request: QueryRequest):
     try:
         return app.state.assessor.nilai(request.produk, request.keluhan, request.tanggal_beli)
+    except RateLimitError:
+        logger.warning("Kuota Groq habis")
+        raise HTTPException(status_code=429, detail="Kuota layanan sedang habis. Coba lagi nanti.")
     except Exception:
         logger.exception("Gagal memproses klaim")
         raise HTTPException(status_code=500, detail="Klaim gagal diproses. Coba lagi.")

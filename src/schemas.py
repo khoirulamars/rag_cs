@@ -10,13 +10,13 @@ Status = Literal["Kemungkinan ditanggung", "Kemungkinan tidak ditanggung", "Perl
 
 
 class Penilaian(BaseModel):
-    """Penilaian awal klaim garansi."""
+    """Perkiraan awal garansi untuk pelanggan."""
 
     komponen: Komponen
     status: Status
     alasan: str
     sumber: list[str]
-    draf_balasan: str
+    langkah: str
 
 
 class QueryRequest(BaseModel):
@@ -52,6 +52,6 @@ class QueryResponse(BaseModel):
     status: Status
     alasan: str
     sumber: list[Sumber]
-    draf_balasan: str
+    langkah: str
     garansi: Optional[Garansi] = Field(None, description="Kosong jika tanggal pembelian tidak diketahui")
     dikoreksi: bool = Field(description="True jika status dari LLM diubah oleh pengaman")

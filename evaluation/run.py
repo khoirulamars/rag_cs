@@ -6,7 +6,7 @@ python -m evaluation.run --ulang    mulai dari awal, misalnya setelah mengubah p
 Tiga hal yang dibandingkan:
 - rag_biasa : 5 bagian termirip dan usia pembelian, lalu LLM menyimpulkan sendiri masa garansinya.
 - llm       : LLM dengan pasal masa garansi dan hitungan dari kode, sebelum pengaman.
-- akhir     : hasil llm setelah diperiksa pengaman. Ini yang dilihat agen CS.
+- akhir     : hasil llm setelah diperiksa pengaman. Ini yang dilihat pelanggan.
 """
 import json
 import sys
@@ -45,9 +45,9 @@ def nilai_rag_biasa(assessor, chain, kasus, tanggal):
 
 
 def ringkas(kasus, hasil):
-    selesai = [k for k in kasus if set(VARIAN) <= set(hasil.get(k["id"], {}))]
-    print(f"\n{len(selesai)} dari {len(kasus)} kasus selesai")
+    print()
     for varian, nama in VARIAN.items():
+        selesai = [k for k in kasus if varian in hasil.get(k["id"], {})]
         salah = [k["id"] for k in selesai if hasil[k["id"]][varian] != k["harapan"]]
         print(f"{nama:<30} {len(selesai) - len(salah)}/{len(selesai)} sesuai  {'beda: ' + ', '.join(salah) if salah else ''}")
 
@@ -60,24 +60,34 @@ def main():
     chain = buat_chain()
     perekam = Perekam(chain)
     assessor = ClaimAssessor(connect(), perekam)
+
+    def simpan():
+        # Disimpan tiap kasus, supaya evaluasi bisa dilanjutkan kalau kuota Groq habis di tengah jalan.
+        FILE_HASIL.write_text(json.dumps(hasil, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def tanggal(k):
+        return None if k["usia_hari"] is None else date.today() - timedelta(days=k["usia_hari"])
+
     try:
         for k in kasus:
             catatan = hasil.setdefault(k["id"], {})
-            tanggal = None if k["usia_hari"] is None else date.today() - timedelta(days=k["usia_hari"])
             if "akhir" not in catatan:
-                akhir = assessor.nilai(k["produk"], k["keluhan"], tanggal)
+                akhir = assessor.nilai(k["produk"], k["keluhan"], tanggal(k))
                 catatan.update(
                     llm=perekam.jawaban.status,
                     akhir=akhir.status,
                     sumber=[s.kode for s in akhir.sumber],
                     alasan=akhir.alasan,
-                    draf_balasan=akhir.draf_balasan,
+                    langkah=akhir.langkah,
                 )
+                simpan()
+                print(k["id"], "sistem ini:", "sesuai" if akhir.status == k["harapan"] else akhir.status, flush=True)
+        for k in kasus:
+            catatan = hasil[k["id"]]
             if "rag_biasa" not in catatan:
-                catatan["rag_biasa"] = nilai_rag_biasa(assessor, chain, k, tanggal)
-            # Disimpan tiap kasus, supaya evaluasi bisa dilanjutkan kalau kuota Groq habis di tengah jalan.
-            FILE_HASIL.write_text(json.dumps(hasil, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(k["id"], "harapan:", k["harapan"], "|", {v: catatan[v] == k["harapan"] for v in VARIAN}, flush=True)
+                catatan["rag_biasa"] = nilai_rag_biasa(assessor, chain, k, tanggal(k))
+                simpan()
+                print(k["id"], "RAG biasa:", "sesuai" if catatan["rag_biasa"] == k["harapan"] else catatan["rag_biasa"], flush=True)
     finally:
         ringkas(kasus, hasil)
 

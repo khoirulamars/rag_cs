@@ -1,4 +1,4 @@
-"""Pengaman: memeriksa jawaban LLM sebelum ditampilkan ke agen CS."""
+"""Pengaman: memeriksa jawaban LLM sebelum ditampilkan ke pelanggan."""
 import re
 from typing import Optional
 
@@ -8,13 +8,13 @@ from src.warranty import PASAL_CARA_HITUNG, PASAL_KOMPONEN, MasaGaransi, hitung_
 PASAL_SETELAH_PERBAIKAN = "KG-2.6"
 NAMA_PRODUK = {"laptop": "laptop", "hp": "HP", "tv": "TV"}
 
-DRAF_MINTA_TANGGAL = (
-    "Terima kasih informasinya, Kak. Boleh kami minta tanggal pembelian atau foto notanya "
-    "supaya kami bisa mengecek garansinya?"
+LANGKAH_ISI_TANGGAL = (
+    "Isi tanggal beli sesuai nota, lalu kirim lagi ya, Kak. Kalau notanya hilang, data pembelian bisa dicari "
+    "dengan nomor telepon atau nomor seri barang."
 )
-DRAF_PERIKSA = (
-    "Terima kasih informasinya, Kak. Supaya bisa kami pastikan, boleh kami minta foto nota dan sedikit cerita "
-    "tentang awal kerusakannya? Barangnya juga perlu diperiksa teknisi kami terlebih dahulu."
+LANGKAH_PERIKSA = (
+    "Bawa barang dan nota pembeliannya ke servis Toko Elektra ya, Kak. Teknisi kami akan memeriksanya dulu "
+    "sebelum memastikan garansinya."
 )
 
 BATERAI_MENGGEMBUNG = re.compile(r"(?<!tidak )\b(?:(?:meng)?gembung|(?:me)?kembung|(?:mem)?bengkak)", re.I)
@@ -40,8 +40,8 @@ def _periksa_ditanggung(penilaian, sumber, produk, garansi):
     if garansi is None or garansi.berlaku is None or (garansi.berlaku and not sumber):
         return _ubah(
             penilaian, "Perlu dicek",
-            "Tanggal pembelian atau aturan pendukung belum tersedia, jadi klaim belum bisa dinilai.",
-            DRAF_MINTA_TANGGAL,
+            "Kami belum punya cukup informasi untuk memperkirakan garansinya.",
+            LANGKAH_ISI_TANGGAL,
         ), sumber
     if garansi.berlaku:
         return penilaian, sumber
@@ -49,17 +49,16 @@ def _periksa_ditanggung(penilaian, sumber, produk, garansi):
         # Hasil perbaikan bisa tetap dijamin 30 hari walaupun masa garansi awal sudah habis.
         return _ubah(
             penilaian, "Perlu dicek",
-            "Masa garansi awal sudah habis, tetapi hasil perbaikan mungkin masih dijamin. Cek riwayat perbaikannya.",
-            DRAF_PERIKSA,
+            "Masa garansi awalnya sudah habis, tetapi hasil perbaikan sebelumnya mungkin masih dijamin.",
+            LANGKAH_PERIKSA,
         ), sumber
     nama = NAMA_PRODUK[produk] if garansi.komponen == "unit utama" else garansi.komponen
     return _ubah(
         penilaian, "Kemungkinan tidak ditanggung",
         f"Masa garansi {nama} {garansi.bulan} bulan, sedangkan usia pembelian sudah "
         f"{hitung_usia(garansi.tanggal_beli, garansi.hari_ini)}.",
-        f"Terima kasih informasinya, Kak. Berdasarkan tanggal pembeliannya, masa garansi {nama} kemungkinan sudah "
-        "habis. Barang tetap bisa diperiksa lewat servis berbayar, dan biayanya akan kami informasikan dulu "
-        "sebelum perbaikan dimulai.",
+        "Barangnya tetap bisa diperbaiki lewat servis berbayar, Kak. Teknisi akan memeriksa dan memberi tahu "
+        "perkiraan biayanya dulu sebelum perbaikan dimulai.",
     ), [garansi.pasal, PASAL_CARA_HITUNG]
 
 
@@ -70,18 +69,18 @@ def _periksa_tidak_ditanggung(penilaian, sumber, produk, garansi):
     if not sumber or (hanya_masa_garansi and not terbukti_habis):
         return _ubah(
             penilaian, "Perlu dicek",
-            "Tidak ada aturan yang cukup kuat untuk menolak klaim ini, jadi perlu dicek lebih lanjut.",
-            DRAF_PERIKSA,
+            "Penyebab kerusakannya belum bisa dipastikan dari cerita ini, jadi perlu dicek teknisi.",
+            LANGKAH_PERIKSA,
         ), sumber
     return penilaian, sumber
 
 
-def _ubah(penilaian: Penilaian, status: str, alasan: str, draf: str) -> Penilaian:
-    return penilaian.model_copy(update={"status": status, "alasan": alasan, "draf_balasan": draf})
+def _ubah(penilaian: Penilaian, status: str, alasan: str, langkah: str) -> Penilaian:
+    return penilaian.model_copy(update={"status": status, "alasan": alasan, "langkah": langkah})
 
 
-def tambah_peringatan(keluhan: str, draf: str) -> str:
+def tambah_peringatan(keluhan: str, langkah: str) -> str:
     """Baterai menggembung berbahaya, jadi peringatannya (FAQ-14) tidak boleh bergantung pada LLM."""
-    if BATERAI_MENGGEMBUNG.search(keluhan) and not SUDAH_DIPERINGATKAN.search(draf):
-        return f"{draf.rstrip()} {PERINGATAN_BATERAI}"
-    return draf
+    if BATERAI_MENGGEMBUNG.search(keluhan) and not SUDAH_DIPERINGATKAN.search(langkah):
+        return f"{PERINGATAN_BATERAI} {langkah}"
+    return langkah

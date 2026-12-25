@@ -29,7 +29,6 @@ button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 textarea { display: block; width: 100%; resize: none; }
 svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tersembunyi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 :focus-visible, .pilihan input:focus-visible + span { outline: 2px solid var(--aksen-terang); outline-offset: 2px; }
 
 body {
@@ -81,10 +80,11 @@ h1 { font-size: 18px; }
 .avatar.besar svg { width: 34px; height: 34px; }
 #sambutan h2 { font-size: 30px; letter-spacing: -0.02em; text-wrap: balance; }
 #sambutan > p { max-width: 54ch; margin: 12px auto 32px; color: var(--redup); text-wrap: balance; }
-.contoh { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.contoh button { display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--garis); border-radius: var(--radius); background: var(--permukaan); color: var(--redup); line-height: 1.4; text-align: left; }
-.contoh button:hover { border-color: var(--aksen-terang); background: var(--isian); color: var(--teks); }
-.contoh strong { display: block; margin-bottom: 4px; color: var(--teks); font-weight: 600; }
+
+.panduan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 24px; padding: 0; counter-reset: langkah; list-style: none; text-align: left; }
+.panduan li { counter-increment: langkah; padding: 16px; border: 1px solid var(--garis); border-radius: var(--radius); background: var(--permukaan); color: var(--redup); line-height: 1.4; }
+.panduan strong { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--teks); font-weight: 600; }
+.panduan strong::before { content: counter(langkah); display: grid; flex: none; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gradasi); color: #fff; font-size: 14px; }
 
 #percakapan { display: grid; gap: 40px; }
 #percakapan:empty { display: none; }
@@ -124,10 +124,8 @@ h1 { font-size: 18px; }
 .hasil section + section { border-top: 1px solid var(--garis); }
 h3 { font-size: 16px; }
 .baris { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
-.draf { padding: 14px 16px; border: 1px solid transparent; border-radius: 10px; background: var(--isian); overflow: hidden; }
-.draf:hover { border-color: var(--garis-kuat); }
+.langkah { margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
 .petunjuk { color: var(--redup); font-size: 14px; }
-.koreksi { margin-top: 10px; color: var(--nada); font-size: 14px; font-weight: 500; }
 
 .sumber { margin: 8px -10px 0; list-style: none; }
 .sumber summary { display: grid; grid-template-columns: 72px 1fr auto 20px; align-items: center; gap: 2px 12px; padding: 8px 10px; border-radius: 10px; cursor: pointer; list-style: none; }
@@ -157,7 +155,8 @@ h3 { font-size: 16px; }
 /* Isian */
 #form { padding: 16px 24px; border-top: 1px solid var(--garis); background: var(--permukaan); }
 .data { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.pilihan { display: flex; gap: 6px; min-width: 0; border: 0; }
+.pilihan { display: flex; align-items: center; gap: 6px; min-width: 0; border: 0; }
+.pilihan legend { float: left; margin-right: 6px; padding: 0; color: var(--redup); }
 .pilihan label { position: relative; }
 .pilihan input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .pilihan span { display: block; padding: 7px 18px; border: 1px solid var(--garis); border-radius: 20px; color: var(--redup); font-weight: 500; }
@@ -203,9 +202,9 @@ h3 { font-size: 16px; }
   #sambutan h2 { font-size: 25px; }
   #sambutan > p { margin-bottom: 20px; }
   .avatar.besar { display: none; }
-  .contoh { grid-template-columns: 1fr; gap: 8px; }
-  .contoh button { padding: 12px 16px; }
-  .contoh strong { margin-bottom: 0; }
+  .panduan { grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
+  .panduan li { padding: 10px 14px; }
+  .panduan strong { margin-bottom: 2px; }
   .pengirim { max-width: 88%; }
   .penjawab > .avatar { display: none; }
   .putusan { padding: 16px; }

@@ -62,7 +62,7 @@ class ClaimAssessor:
             status=akhir.status,
             alasan=akhir.alasan,
             sumber=[_sumber(docs[k]) for k in sumber if k in docs],
-            draf_balasan=tambah_peringatan(keluhan, akhir.draf_balasan),
+            langkah=tambah_peringatan(keluhan, akhir.langkah),
             garansi=_garansi(garansi.get(komponen)),
             dikoreksi=akhir.status != awal.status,
         )

@@ -30,7 +30,7 @@ class LLMTiruan:
 
 
 def nilai(status, sumber, usia_hari=None, produk="laptop", komponen="unit utama"):
-    llm = LLMTiruan(Penilaian(komponen=komponen, status=status, alasan="asli", sumber=sumber, draf_balasan="asli"))
+    llm = LLMTiruan(Penilaian(komponen=komponen, status=status, alasan="asli", sumber=sumber, langkah="asli"))
     tanggal = None if usia_hari is None else date.today() - timedelta(days=usia_hari)
     return ClaimAssessor(TokoTiruan(), llm).nilai(produk, "keluhan", tanggal), llm.data
 
@@ -55,7 +55,7 @@ class TesPengaman(unittest.TestCase):
         hasil = nilai(DITANGGUNG, ["KG-3.2"], 1095)[0]
         self.assertEqual((hasil.status, [s.kode for s in hasil.sumber]), (TIDAK, ["KG-2.1", "KG-2.5"]))
         self.assertTrue(hasil.dikoreksi)
-        self.assertNotEqual(hasil.draf_balasan, "asli")
+        self.assertNotEqual(hasil.langkah, "asli")
 
     def test_masa_garansi_mengikuti_komponen(self):
         self.assertEqual(status(DITANGGUNG, ["KG-3.5"], 240, "hp", "baterai"), TIDAK)
@@ -83,6 +83,7 @@ class TesPengaman(unittest.TestCase):
         self.assertEqual(tambah_peringatan("Baterai HP menggembung", sudah), sudah)
         sudah = "Kami sarankan untuk tidak mengisi daya atau menyalakan HP."
         self.assertEqual(tambah_peringatan("Baterai HP menggembung", sudah), sudah)
+        self.assertTrue(tambah_peringatan("Baterai HP menggembung", "Bawa ke servis.").startswith(PERINGATAN_BATERAI))
         self.assertEqual(tambah_peringatan("Baterai boros tapi tidak menggembung", "Halo."), "Halo.")
 
 

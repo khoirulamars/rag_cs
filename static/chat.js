@@ -5,7 +5,9 @@ const gaya = {
   "Perlu dicek": "cek",
 };
 const namaProduk = { hp: "HP", laptop: "Laptop", tv: "TV" };
-const PESAN_SERVER = "Server belum terhubung. Jalankan aplikasinya, lalu buka http://localhost:8000.";
+const PESAN_SERVER = location.protocol === "file:"
+  ? "Halaman ini dibuka langsung sebagai file. Jalankan aplikasinya, lalu buka http://localhost:8000."
+  : "Layanan sedang tidak tersedia. Coba lagi beberapa saat lagi, ya.";
 let memproses = false;
 
 const sekarang = new Date();
@@ -95,7 +97,7 @@ function buatHasil(data) {
   hasil.querySelector(".lambang use").setAttribute("href", `#i-${jenis}`);
   hasil.querySelector(".status").textContent = data.status;
   hasil.querySelector(".alasan").textContent = data.alasan;
-  hasil.querySelector(".koreksi").hidden = !data.dikoreksi;
+  hasil.querySelector(".langkah").textContent = data.langkah;
   if (data.garansi) isiGaransi(hasil.querySelector(".garansi"), data.garansi);
 
   const daftar = hasil.querySelector(".sumber");
@@ -105,31 +107,14 @@ function buatHasil(data) {
     daftar.append(buat("li", "nihil", "Tidak ada aturan yang dikutip untuk penilaian ini."));
   }
 
-  const draf = hasil.querySelector(".draf");
-  const label = hasil.querySelector(".salin span");
-  draf.value = data.draf_balasan;
-  draf.addEventListener("input", () => {
-    sesuaikanTinggi(draf);
-    label.textContent = "Salin";
-  });
-  hasil.querySelector(".salin").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(draf.value);
-      label.textContent = "Tersalin";
-    } catch (error) {
-      // Clipboard hanya tersedia di localhost atau HTTPS, jadi pilih teksnya agar bisa disalin manual.
-      console.error(error);
-      draf.select();
-      label.textContent = "Tekan Ctrl+C";
-    }
-  });
   return hasil;
 }
 
 function pesanGalat(error) {
-  if (error.status === 422) return "Isian belum sesuai. Periksa tanggal dan keluhannya, lalu kirim lagi.";
+  if (error.status === 422) return "Isiannya belum sesuai. Periksa tanggal beli dan ceritanya, lalu kirim lagi, ya.";
+  if (error.status === 429) return "Layanan sedang penuh. Coba lagi beberapa saat lagi, ya.";
   if (error.status === undefined || error.status === 404 || error.status === 405) return PESAN_SERVER;
-  return "Klaim gagal diproses. Coba kirim lagi.";
+  return "Maaf, pesannya gagal diproses. Coba kirim lagi, ya.";
 }
 
 async function cekKoneksi() {
@@ -140,7 +125,7 @@ async function cekKoneksi() {
     // Server mati atau halaman dibuka langsung sebagai file.
   }
   el("koneksi").className = siap ? "siap" : "putus";
-  el("koneksi").textContent = siap ? "Terhubung" : "Server belum terhubung";
+  el("koneksi").textContent = siap ? "Siap membantu" : "Layanan belum terhubung";
 }
 
 el("form").addEventListener("submit", async (event) => {
@@ -159,7 +144,7 @@ el("form").addEventListener("submit", async (event) => {
   const artikel = buatKlaim(klaim);
   const jawaban = artikel.querySelector(".jawaban");
   el("percakapan").append(artikel);
-  // Tanggal ikut dikosongkan supaya tidak terbawa ke klaim pelanggan berikutnya.
+  // Tanggal ikut dikosongkan supaya tidak terbawa ke barang berikutnya.
   isiForm({ produk: klaim.produk, tanggal_beli: null, keluhan: "" });
   artikel.scrollIntoView({ block: "start" });
 
@@ -171,7 +156,6 @@ el("form").addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
     jawaban.replaceChildren(buatHasil(await response.json()));
-    sesuaikanTinggi(jawaban.querySelector(".draf"));
   } catch (error) {
     console.error(error);
     jawaban.replaceChildren(buat("p", "galat", pesanGalat(error)));
@@ -192,8 +176,10 @@ el("keluhan").addEventListener("keydown", (event) => {
   if (!memproses) el("form").requestSubmit();
 });
 
-document.querySelectorAll(".contoh button").forEach((tombol) => {
-  tombol.addEventListener("click", () => isiForm({ ...tombol.dataset, tanggal_beli: null }));
+el("contoh").addEventListener("click", () => {
+  const beli = new Date();
+  beli.setMonth(beli.getMonth() - 8);
+  isiForm({ produk: "hp", tanggal_beli: beli.toISOString().slice(0, 10), keluhan: "Baterai HP saya menggembung." });
 });
 
 el("bersihkan").addEventListener("click", () => {
@@ -203,6 +189,5 @@ el("bersihkan").addEventListener("click", () => {
   el("keluhan").focus();
 });
 
-window.addEventListener("resize", () => document.querySelectorAll(".draf").forEach(sesuaikanTinggi));
 window.addEventListener("focus", cekKoneksi);
 cekKoneksi();
