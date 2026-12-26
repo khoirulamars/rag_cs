@@ -56,10 +56,4 @@ Tes dan evaluasi:
 .\venv\Scripts\python.exe -m evaluation.run    # memakai kuota Groq
 ```
 
-## Batasan
-
-- Setiap pesan dinilai terpisah. Percakapan sebelumnya tidak diingat.
-- Hasilnya perkiraan awal. Kepastiannya menunggu pemeriksaan teknisi.
-- Belum ada pembatasan permintaan per pengguna, jadi belum siap dipasang untuk publik.
-
 Toko Elektra dan aturan garansinya fiktif, dibuat untuk proyek ini.
