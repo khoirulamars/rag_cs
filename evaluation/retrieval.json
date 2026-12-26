@@ -1,0 +1,386 @@
+{
+  "L01": {
+    "dasar": "KG-4.2",
+    "peringkat": 7,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "FAQ-07",
+      "FAQ-11",
+      "PP-06",
+      "KG-3.2",
+      "PP-07"
+    ]
+  },
+  "L02": {
+    "dasar": "KG-3.2",
+    "peringkat": 2,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-09",
+      "KG-3.2",
+      "PP-10",
+      "PP-06",
+      "KG-4.2"
+    ]
+  },
+  "L03": {
+    "dasar": "KG-2.1",
+    "peringkat": 12,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "FAQ-11",
+      "KG-3.2",
+      "PP-06",
+      "PP-10",
+      "PP-07"
+    ]
+  },
+  "L04": {
+    "dasar": "KG-2.1",
+    "peringkat": 21,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "PP-08",
+      "KG-4.1",
+      "KG-3.2",
+      "FAQ-11",
+      "PP-07"
+    ]
+  },
+  "L05": {
+    "dasar": "KG-3.2",
+    "peringkat": 3,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-08",
+      "KG-4.1",
+      "KG-3.2",
+      "FAQ-11",
+      "PP-07"
+    ]
+  },
+  "L06": {
+    "dasar": "KG-3.5",
+    "peringkat": 3,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "FAQ-13",
+      "PP-06",
+      "KG-3.5",
+      "PP-07",
+      "KG-3.2"
+    ]
+  },
+  "L07": {
+    "dasar": "KG-3.5",
+    "peringkat": 3,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "FAQ-13",
+      "PP-06",
+      "KG-3.5",
+      "PP-07",
+      "KG-3.2"
+    ]
+  },
+  "L08": {
+    "dasar": "KG-2.4",
+    "peringkat": 20,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "PP-06",
+      "PP-10",
+      "PP-07",
+      "FAQ-11",
+      "KG-3.2"
+    ]
+  },
+  "L09": {
+    "dasar": "KG-4.4",
+    "peringkat": 15,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-06",
+      "PP-07",
+      "KG-3.2",
+      "FAQ-11",
+      "PP-10"
+    ]
+  },
+  "L10": {
+    "dasar": "KG-6.4",
+    "peringkat": null,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "FAQ-11",
+      "KG-3.2",
+      "PP-06",
+      "PP-10",
+      "PP-07"
+    ]
+  },
+  "L11": {
+    "dasar": "KG-4.2",
+    "peringkat": 8,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-09",
+      "PP-06",
+      "PP-10",
+      "KG-3.2",
+      "PP-07"
+    ]
+  },
+  "L12": {
+    "dasar": "KG-4.5",
+    "peringkat": 6,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "KG-3.2",
+      "PP-06",
+      "PP-10",
+      "FAQ-11",
+      "PP-07"
+    ]
+  },
+  "H01": {
+    "dasar": "KG-3.5",
+    "peringkat": 3,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "FAQ-13",
+      "PP-05",
+      "KG-3.5",
+      "KG-3.3",
+      "PP-01"
+    ]
+  },
+  "H02": {
+    "dasar": "KG-3.5",
+    "peringkat": 3,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "FAQ-13",
+      "PP-05",
+      "KG-3.5",
+      "KG-3.3",
+      "PP-01"
+    ]
+  },
+  "H03": {
+    "dasar": "KG-6.4",
+    "peringkat": null,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-04",
+      "PP-03",
+      "PP-01",
+      "PP-02",
+      "KG-3.3"
+    ]
+  },
+  "H04": {
+    "dasar": "KG-4.1",
+    "peringkat": 2,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "FAQ-06",
+      "KG-4.1",
+      "PP-03",
+      "FAQ-12",
+      "KG-3.3"
+    ]
+  },
+  "H05": {
+    "dasar": "KG-4.2",
+    "peringkat": 4,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "FAQ-08",
+      "PP-05",
+      "PP-01",
+      "KG-4.2",
+      "FAQ-12"
+    ]
+  },
+  "H06": {
+    "dasar": "KG-3.3",
+    "peringkat": 4,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-03",
+      "FAQ-12",
+      "PP-05",
+      "KG-3.3",
+      "FAQ-06"
+    ]
+  },
+  "H07": {
+    "dasar": "KG-2.2",
+    "peringkat": 17,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "PP-03",
+      "PP-05",
+      "KG-3.3",
+      "PP-02",
+      "PP-01"
+    ]
+  },
+  "H08": {
+    "dasar": "KG-3.3",
+    "peringkat": 3,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-03",
+      "PP-05",
+      "KG-3.3",
+      "PP-02",
+      "PP-01"
+    ]
+  },
+  "H09": {
+    "dasar": "KG-4.5",
+    "peringkat": 3,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-01",
+      "FAQ-17",
+      "KG-4.5",
+      "FAQ-13",
+      "PP-04"
+    ]
+  },
+  "H10": {
+    "dasar": "KG-4.6",
+    "peringkat": 1,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "KG-4.6",
+      "PP-01",
+      "KG-3.3",
+      "PP-04",
+      "FAQ-17"
+    ]
+  },
+  "H11": {
+    "dasar": "KG-2.4",
+    "peringkat": 19,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "FAQ-12",
+      "FAQ-13",
+      "KG-3.3",
+      "PP-01",
+      "PP-02"
+    ]
+  },
+  "H12": {
+    "dasar": "KG-2.4",
+    "peringkat": 19,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "FAQ-12",
+      "FAQ-13",
+      "KG-3.3",
+      "PP-01",
+      "PP-02"
+    ]
+  },
+  "T01": {
+    "dasar": "KG-3.4",
+    "peringkat": 4,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "FAQ-10",
+      "PP-12",
+      "KG-4.1",
+      "KG-3.4",
+      "KG-4.4"
+    ]
+  },
+  "T02": {
+    "dasar": "KG-2.3",
+    "peringkat": 16,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "FAQ-10",
+      "PP-12",
+      "KG-4.1",
+      "KG-3.4",
+      "KG-4.4"
+    ]
+  },
+  "T03": {
+    "dasar": "KG-2.4",
+    "peringkat": 9,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "PP-14",
+      "PP-11",
+      "PP-15",
+      "PP-12",
+      "KG-4.4"
+    ]
+  },
+  "T04": {
+    "dasar": "KG-2.4",
+    "peringkat": 9,
+    "pasal_wajib": true,
+    "lima_teratas": [
+      "PP-14",
+      "PP-11",
+      "PP-15",
+      "PP-12",
+      "KG-4.4"
+    ]
+  },
+  "T05": {
+    "dasar": "KG-4.3",
+    "peringkat": 7,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "FAQ-09",
+      "PP-12",
+      "PP-11",
+      "KG-3.4",
+      "PP-14"
+    ]
+  },
+  "T06": {
+    "dasar": "KG-3.4",
+    "peringkat": 7,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-15",
+      "PP-14",
+      "PP-11",
+      "PP-12",
+      "KG-4.3"
+    ]
+  },
+  "T07": {
+    "dasar": "KG-4.1",
+    "peringkat": 2,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-12",
+      "KG-4.1",
+      "FAQ-10",
+      "KG-3.4",
+      "FAQ-09"
+    ]
+  },
+  "T08": {
+    "dasar": "KG-6.4",
+    "peringkat": null,
+    "pasal_wajib": false,
+    "lima_teratas": [
+      "PP-13",
+      "PP-14",
+      "PP-12",
+      "KG-3.4",
+      "PP-11"
+    ]
+  }
+}

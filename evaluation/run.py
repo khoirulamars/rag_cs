@@ -3,10 +3,12 @@
 python -m evaluation.run            lanjutkan evaluasi, kasus yang sudah ada hasilnya dilewati
 python -m evaluation.run --ulang    mulai dari awal, misalnya setelah mengubah prompt atau PDF
 
-Tiga hal yang dibandingkan:
+Yang dibandingkan:
 - rag_biasa : 5 bagian termirip dan usia pembelian, lalu LLM menyimpulkan sendiri masa garansinya.
 - llm       : LLM dengan pasal masa garansi dan hitungan dari kode, sebelum pengaman.
 - akhir     : hasil llm setelah diperiksa pengaman. Ini yang dilihat pelanggan.
+- tanpa_hitungan : pasal masa garansi disertakan, tetapi masa garansinya disimpulkan LLM. Hanya untuk kasus yang
+  salah di RAG biasa, supaya terlihat apa yang memperbaikinya tanpa menghabiskan kuota Groq.
 """
 import json
 import sys
@@ -33,8 +35,7 @@ class Perekam:
         return self.jawaban
 
 
-def nilai_rag_biasa(assessor, chain, kasus, tanggal):
-    docs = {d.metadata["kode"]: d for d in assessor.cari_mirip(kasus["produk"], kasus["keluhan"])}
+def nilai_tanpa_hitungan(chain, kasus, tanggal, docs):
     return chain.invoke({
         "context": susun_konteks(docs),
         "produk": kasus["produk"],
@@ -85,9 +86,17 @@ def main():
         for k in kasus:
             catatan = hasil[k["id"]]
             if "rag_biasa" not in catatan:
-                catatan["rag_biasa"] = nilai_rag_biasa(assessor, chain, k, tanggal(k))
+                docs = {d.metadata["kode"]: d for d in assessor.cari_mirip(k["produk"], k["keluhan"])}
+                catatan["rag_biasa"] = nilai_tanpa_hitungan(chain, k, tanggal(k), docs)
                 simpan()
                 print(k["id"], "RAG biasa:", "sesuai" if catatan["rag_biasa"] == k["harapan"] else catatan["rag_biasa"], flush=True)
+        for k in kasus:
+            catatan = hasil[k["id"]]
+            if catatan["rag_biasa"] != k["harapan"] and "tanpa_hitungan" not in catatan:
+                docs = assessor.cari_aturan(k["produk"], k["keluhan"])
+                catatan["tanpa_hitungan"] = nilai_tanpa_hitungan(chain, k, tanggal(k), docs)
+                simpan()
+                print(k["id"], "tanpa hitungan:", "sesuai" if catatan["tanpa_hitungan"] == k["harapan"] else catatan["tanpa_hitungan"], flush=True)
     finally:
         ringkas(kasus, hasil)
 
